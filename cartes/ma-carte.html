@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="FCarte des inondations">
+        <title>Simulation des inondations</title>
+    </head>
+     <body> 
+        <header>
+            <h1>Simulation de l'élévation du niveau de la mer de 1000m</h1>
+        </header>
+            <section id="carte">
+                
+                    <figure>
+                        <img src="../images/carte_inondation_1000m.png" alt="Carte concernée" width="100%" height="100%">
+                        <figcaption>Simulation de l'élévation du niveau de la mer de 1000m, réalisé par Flavian GUIGNOUARD en Licence Professionnelle, 2025</figcaption>
+                    </figure>
+                    <p>J'ai choisi de faire une carte du monde dans laquelle on aurait les terres restantes
+                        si on avait une inondation de 1 000m par
+                        rapport au niveau actuel, le but étant de faire une carte du monde global en WGS84 et
+                        deux zooms dans des cercle avec QGIS
+                        des pôles avec les projection :
+                        ESRI:102016 - North_Pole_Azimuthal_Equidistant
+                        et
+                        ESRI:102020 - South_Pole_Azimuthal_Equidistant
+                        Problèmes rencontrés :
+                        Poids du MNT mondiale DATASHOM très compliqué à charger et à mettre en page sur
+                        QGIS, (un temps de latence de 5min entre chaque changement d’échelle dans la mise en
+                        page...)
+                        En faisant la mise en page de la carte globale avec le MNT mondiale du DATASHOM,
+                        quand je changeais de projection, même en verrouillant tout ce qu'il y avait dans la mise
+                        en page, la carte globale disparaissaient, refaisant une vingtaine de minute de remise en
+                        page et de remise à échelle de ma carte mondiale en WGS 84.. (refait 3 fois...) .
+                        A celui-ci ce rajoutaient un problème : Les pôles sur QGIS apparaissaient avec un gros
+                        cercle blanc en son centre, impossible à retire</p>
+                                                <p>Pour palier à ce problème, j’ai voulu utilisé ArcGIS, malheurseument, je devais refaire la
+                        symbologie entière ne prenant pas en compte les format d’enregistrement de couche de
+                        QGIS (aucun). Et le cercle blanc dans ArcGIS apparaissaient aussi, donc je suis retourné
+                        sur QGIS pour faire une mise en page par cercle (par pôle en gros, donc Sud et Nord) à la
+                        suite de la mise en page de celle en WGS 84.
+                        J’ai mis l’arrière plan de mes carte en transparent pour éviter d’avoir un soucis de
+                        transparence quand je l’importerai sur ma carte finale, le problème étant le cercle blanc au
+                        mileu, j’ai décidé d’en faire un donut,
+                        donc avec GIMP j’ai supprimer avec
+                        l’aide de l’outil « Couleurs vers Alpha »
+                        en baissant le seuil d’opacité à 0 ce qui
+                        m’a permis de mettre en transparence
+                        le cercle blanc restant, je n’ai plus qu’à
+                        l’exporter pour les deux cercles.</p>
+                                                    <p>
+                        J’ai remarqué ensuite que cette un peu moche avec un trou au milieu dans lequel on
+                        voyait un bout de mer de l’autre carte… donc finalement j’ai décidé de garder celui avec le
+                        cercle blanc par dépit.
+                        J’ai ensuite mis en forme ma carte complète en important à part les deux « donuts » des
+                        deux pôles.
+                        Vu que j’ai ajouté les donuts en formats .jpg je ne pouvais pas avoir d’échelle.
+                        J’ai donc décider de laisser simplement l’échelle de la carte principale</p>
+            </section>
+            <section  id="tableaux">
+                <table>
+                    <caption>Enseignants de l'UE</caption>
+                    <thead>
+                        <tr>
+                        <th scope="col">Données</th>
+                        <th scope="col">Producteur</th>
+                        <th scope="col">Millésime</th>
+                        <th scope="col">Licence</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                        <td>Bathymétrie MNT Mondial (GEPCO)</td>
+                        <td>Data Shom</td>
+                        <td>2025</td>
+                        <td>Licence éditoriale</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            <div style="height: 20px;">
+            </div>
+            <footer>
+                <a href="../index.html">Revenir à la page principale</a>
+            </footer>
+     </body>
+        
